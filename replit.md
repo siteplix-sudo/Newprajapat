@@ -1,44 +1,64 @@
-# [Project name]
+# PrajapatiSamaj.com
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Bilingual (Hindi/English) matrimonial and business directory platform for the Prajapati community of Rajasthan, India.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- `pnpm --filter @workspace/prajapati-samaj run dev` — run the frontend (port 24208)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Optional env: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` — for live Razorpay payments
+- Optional env: `ADMIN_PASSWORD` — admin panel password (default: admin123)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS + Framer Motion + Wouter
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
+- Payments: Razorpay (configurable)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — API contract source of truth
+- `lib/db/src/schema/` — Drizzle ORM table definitions (users, profiles, interests, memberships, businesses, ads, stories, events, blog, analytics)
+- `artifacts/api-server/src/routes/` — Express route handlers per domain
+- `artifacts/prajapati-samaj/src/` — React frontend (pages, context, components)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Bilingual state managed via `LanguageContext` (stored in localStorage as `ps_lang`) — no external translation API
+- Auth uses HMAC-signed token stored in localStorage (`ps_token`) — simple stateless auth
+- Admin panel at `/admin-secret-prajapati` — hidden from navigation
+- Razorpay integration: real order creation when keys are set, simulated otherwise
+- Profile goes public only after successful membership payment
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Matrimonial profiles** — register as bride/groom, browse and filter, send/accept interests
+- **Membership plans** — Basic ₹999, Premium ₹1,999, Elite ₹4,999 (Razorpay)
+- **Business directory** — list and browse Prajapati community businesses by category
+- **Success stories, Events, Blog** — community content sections
+- **Admin panel** — manage profiles, content, ads; view revenue charts
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Color palette: Maroon #7B112C, Gold #D4AF37, Cream background
+- Full bilingual support in all UI text (Hindi + English)
+- Design modeled after Shaadi.com / Bharat Matrimony
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET env vars to enable real payments
+- Admin login at `/admin-secret-prajapati` with password from ADMIN_PASSWORD env (default: admin123)
+- Run `pnpm --filter @workspace/db run push` after any schema changes
 
 ## Pointers
 

@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "hqT5WB-VzjseLXyPfYv59"
+uri = "file://artifacts/prajapati-samaj/public/hero-bg.png"
+type = "image"
+title = "Indian wedding couple background"
+
+[[generated]]
+id = "hp1PpdGzvQf7cRGlwnfT_"
+uri = "file://artifacts/prajapati-samaj/public/mandala.png"
+type = "image"
+title = "Gold decorative mandala pattern"

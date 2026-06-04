@@ -1,0 +1,477 @@
+Use this single prompt in Replit. It tells Replit to build **one website with both Hindi and English versions**, with a language switcher and all content already translated locally (no APIs).
+
+---
+
+# PRAJAPATISAMAJ.COM – BILINGUAL MATRIMONIAL & BUSINESS DIRECTORY WEBSITE
+
+Create a complete production-ready website called **PrajapatiSamaj.com**.
+
+The website should be modern, premium, mobile responsive, SEO friendly and designed specifically for the Prajapati community.
+
+The website must support both:
+
+* English
+* Hindi
+
+with a language switcher in the header.
+
+Do not use any translation API.
+
+Store all translations locally and instantly switch between languages.
+
+---
+
+## TECHNOLOGY
+
+Use:
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* SQLite Database
+* Prisma ORM
+* Razorpay Payment Gateway
+
+Do not use external APIs except Razorpay.
+
+Everything should work from a single deployment.
+
+---
+
+# WEBSITE TAGLINE
+
+English:
+
+"Prajapati Community Matrimonial & Business Platform"
+
+Hindi:
+
+"प्रजापति समाज वैवाहिक एवं व्यवसायिक मंच"
+
+---
+
+# HEADER
+
+Logo:
+
+PrajapatiSamaj.com
+
+Menu:
+
+English Version:
+
+* Home
+* Search Profiles
+* Membership Plans
+* Business Directory
+* Success Stories
+* Events
+* Blog
+* Contact Us
+
+Hindi Version:
+
+* होम
+* प्रोफ़ाइल खोजें
+* सदस्यता योजनाएँ
+* व्यवसाय निर्देशिका
+* सफलता की कहानियाँ
+* कार्यक्रम
+* ब्लॉग
+* संपर्क करें
+
+Buttons:
+
+English:
+
+* Login
+* Create Account
+
+Hindi:
+
+* लॉगिन
+* खाता बनाएं
+
+Language Switch:
+
+🇮🇳 हिन्दी | 🇬🇧 English
+
+---
+
+# HERO SECTION
+
+English:
+
+Title:
+
+Prajapati Community Matrimonial Platform
+
+Subtitle:
+
+Find the perfect life partner within Prajapati Samaj.
+
+Description:
+
+Trusted matrimonial platform for Prajapati families from Udaipur, Mewar and Rajasthan.
+
+Buttons:
+
+Create Profile
+
+Search Profiles
+
+---
+
+Hindi:
+
+Title:
+
+प्रजापति समाज वैवाहिक मंच
+
+Subtitle:
+
+अपने पुत्र या पुत्री के लिए योग्य जीवनसाथी खोजें
+
+Description:
+
+उदयपुर, मेवाड़ एवं राजस्थान के प्रजापति समाज के परिवारों के लिए विश्वसनीय वैवाहिक मंच।
+
+Buttons:
+
+प्रोफ़ाइल बनाएं
+
+प्रोफ़ाइल खोजें
+
+---
+
+# REGISTRATION BOX
+
+English:
+
+Register Now
+
+* Create your profile
+* Select membership plan
+* Make secure payment
+* Get listed instantly
+* Find your perfect match
+
+Button:
+
+Create Account Now
+
+---
+
+Hindi:
+
+अभी पंजीकरण करें
+
+* अपनी प्रोफ़ाइल बनाएं
+* सदस्यता योजना चुनें
+* सुरक्षित भुगतान करें
+* तुरंत सूचीबद्ध हों
+* उपयुक्त रिश्ता खोजें
+
+Button:
+
+अभी खाता बनाएं
+
+---
+
+# LIVE STATISTICS
+
+English:
+
+Registered Families
+
+Profiles Listed
+
+Successful Matches
+
+Verified Profiles
+
+Hindi:
+
+पंजीकृत परिवार
+
+वैवाहिक प्रोफ़ाइल
+
+सफल विवाह
+
+सत्यापित प्रोफ़ाइल
+
+Use animated counters.
+
+---
+
+# USER REGISTRATION
+
+Create a complete registration system.
+
+Parent Details:
+
+* Father Name
+* Mother Name
+* Mobile Number
+* WhatsApp Number
+* Email
+* Address
+
+Child Details:
+
+* Bride/Groom
+* Name
+* Date of Birth
+* Age
+* Height
+* Education
+* Occupation
+* Income
+* City
+* State
+* About Candidate
+
+Preferences:
+
+* Preferred Age
+* Preferred Education
+* Preferred Location
+
+Photo Upload.
+
+After registration:
+
+Redirect to payment page.
+
+---
+
+# MEMBERSHIP PLANS
+
+Basic Plan
+
+₹999 / Year
+
+Premium Plan
+
+₹1999 / Year
+
+Elite Plan
+
+₹4999 / Year
+
+Integrate Razorpay.
+
+Profile becomes public only after successful payment.
+
+---
+
+# PROFILE SEARCH
+
+Filters:
+
+* Bride/Groom
+* Age
+* Education
+* Occupation
+* Location
+* Premium Profiles
+
+Search results should be fast and mobile friendly.
+
+---
+
+# INTEREST SYSTEM
+
+Users can:
+
+* Send Interest
+* Accept Interest
+* Reject Interest
+* Save Profile
+
+After acceptance:
+
+Show contact details.
+
+No chat system required.
+
+---
+
+# BUSINESS DIRECTORY
+
+Separate section for Prajapati businesses.
+
+Categories:
+
+* Construction
+* Interior Design
+* Hotels
+* Restaurants
+* Healthcare
+* Education
+* Real Estate
+* Manufacturing
+* Traders
+* Services
+
+Business Listing Plans:
+
+₹1999
+
+₹4999
+
+₹9999
+
+Business profile includes:
+
+* Logo
+* Photos
+* Description
+* Contact Number
+* WhatsApp
+* Website
+* Address
+
+---
+
+# ADVERTISEMENT SYSTEM
+
+Create ad spaces:
+
+Homepage Banner
+
+Sidebar Banner
+
+Footer Banner
+
+Admin can upload banner images.
+
+Businesses can purchase ad placements.
+
+---
+
+# SUCCESS STORIES
+
+English:
+
+Success Stories
+
+Hindi:
+
+सफलता की कहानियाँ
+
+Admin can add and remove stories.
+
+---
+
+# EVENTS SECTION
+
+English:
+
+Upcoming Events
+
+Hindi:
+
+आगामी कार्यक्रम
+
+Examples:
+
+* Prajapati Parichay Sammelan
+* Samuhik Vivah Mahotsav
+* Youth Community Meet
+
+---
+
+# BLOG SECTION
+
+Categories:
+
+* Community News
+* Marriage Success Stories
+* Events
+* Announcements
+
+Admin can publish articles.
+
+---
+
+# ADMIN PANEL
+
+Create hidden admin URL:
+
+/admin-secret-prajapati
+
+Not visible publicly.
+
+Admin login required.
+
+---
+
+# ADMIN DASHBOARD
+
+Show:
+
+* Total Users
+* Active Profiles
+* Total Revenue
+* Membership Sales
+* Business Listings
+* Advertisements
+* Daily Visitors
+* Monthly Visitors
+
+Use charts.
+
+Track visitor analytics locally.
+
+No Google Analytics required.
+
+---
+
+# SEO
+
+Generate:
+
+* Sitemap
+* Robots.txt
+* Meta Titles
+* Meta Descriptions
+* Open Graph Tags
+
+SEO friendly URLs.
+
+---
+
+# SECURITY
+
+* Password Hashing
+* Session Authentication
+* Admin Role Protection
+* Razorpay Verification
+
+---
+
+# DESIGN STYLE
+
+Create a premium UI similar to:
+
+* Shaadi.com
+* Bharat Matrimony
+* Jeevansathi
+
+Color Palette:
+
+* Maroon (#7B112C)
+* Gold (#D4AF37)
+* White
+* Light Cream
+
+Use high-quality Udaipur-themed images.
+
+Use elegant Indian wedding imagery.
+
+The website should look like a professional ₹10 lakh custom matrimonial platform and be fully deployable on Replit with no additional coding required.
+
+---
+
+At the end, ask Replit to **generate all pages, database schema, admin panel, sample data, Razorpay integration, and bilingual content in one project**. This gives the best chance of getting a complete build in a single Replit generation.

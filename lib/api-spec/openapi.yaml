@@ -1,22 +1,31 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: PrajapatiSamaj.com API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: auth
+  - name: profiles
+  - name: interests
+  - name: memberships
+  - name: businesses
+  - name: advertisements
+  - name: stories
+  - name: events
+  - name: blog
+  - name: admin
+  - name: stats
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +33,741 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # AUTH
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  # PROFILES
+  /profiles:
+    get:
+      operationId: listProfiles
+      tags: [profiles]
+      summary: Search profiles
+      parameters:
+        - name: gender
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: minAge
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: maxAge
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: education
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: occupation
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: city
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: state
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: premium
+          in: query
+          schema:
+            type: ["boolean", "null"]
+        - name: page
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: limit
+          in: query
+          schema:
+            type: ["integer", "null"]
+      responses:
+        "200":
+          description: Profiles list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfilesPage"
+    post:
+      operationId: createProfile
+      tags: [profiles]
+      summary: Create matrimonial profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /profiles/recent:
+    get:
+      operationId: listRecentProfiles
+      tags: [profiles]
+      summary: Recent profiles for homepage
+      responses:
+        "200":
+          description: Recent profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Profile"
+
+  /profiles/{id}:
+    get:
+      operationId: getProfile
+      tags: [profiles]
+      summary: Get profile by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+    patch:
+      operationId: updateProfile
+      tags: [profiles]
+      summary: Update profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  # INTERESTS
+  /interests:
+    get:
+      operationId: listInterests
+      tags: [interests]
+      summary: List interests (sent/received)
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Interests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Interest"
+    post:
+      operationId: sendInterest
+      tags: [interests]
+      summary: Send interest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InterestInput"
+      responses:
+        "201":
+          description: Interest sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Interest"
+
+  /interests/{id}:
+    patch:
+      operationId: updateInterest
+      tags: [interests]
+      summary: Accept or reject interest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InterestUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Interest"
+
+  # MEMBERSHIPS
+  /memberships/plans:
+    get:
+      operationId: listMembershipPlans
+      tags: [memberships]
+      summary: List membership plans
+      responses:
+        "200":
+          description: Plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MembershipPlan"
+
+  /memberships/create-order:
+    post:
+      operationId: createMembershipOrder
+      tags: [memberships]
+      summary: Create Razorpay order for membership
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "200":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RazorpayOrder"
+
+  /memberships/verify-payment:
+    post:
+      operationId: verifyMembershipPayment
+      tags: [memberships]
+      summary: Verify Razorpay payment and activate membership
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentVerification"
+      responses:
+        "200":
+          description: Payment verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # BUSINESSES
+  /businesses:
+    get:
+      operationId: listBusinesses
+      tags: [businesses]
+      summary: List business listings
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: page
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: limit
+          in: query
+          schema:
+            type: ["integer", "null"]
+      responses:
+        "200":
+          description: Businesses
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessesPage"
+    post:
+      operationId: createBusiness
+      tags: [businesses]
+      summary: Create business listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+
+  /businesses/{id}:
+    get:
+      operationId: getBusiness
+      tags: [businesses]
+      summary: Get business by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Business
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+
+  /businesses/categories:
+    get:
+      operationId: listBusinessCategories
+      tags: [businesses]
+      summary: List business categories with counts
+      responses:
+        "200":
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoryCount"
+
+  # ADVERTISEMENTS
+  /advertisements:
+    get:
+      operationId: listAdvertisements
+      tags: [advertisements]
+      summary: List active ads
+      parameters:
+        - name: placement
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Ads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Advertisement"
+    post:
+      operationId: createAdvertisement
+      tags: [advertisements]
+      summary: Create advertisement (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdvertisementInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Advertisement"
+
+  /advertisements/{id}:
+    delete:
+      operationId: deleteAdvertisement
+      tags: [advertisements]
+      summary: Delete advertisement (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # SUCCESS STORIES
+  /stories:
+    get:
+      operationId: listStories
+      tags: [stories]
+      summary: List success stories
+      responses:
+        "200":
+          description: Stories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Story"
+    post:
+      operationId: createStory
+      tags: [stories]
+      summary: Create success story (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StoryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Story"
+
+  /stories/{id}:
+    delete:
+      operationId: deleteStory
+      tags: [stories]
+      summary: Delete story (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # EVENTS
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List events
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+    post:
+      operationId: createEvent
+      tags: [events]
+      summary: Create event (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+  /events/{id}:
+    delete:
+      operationId: deleteEvent
+      tags: [events]
+      summary: Delete event (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # BLOG
+  /blog:
+    get:
+      operationId: listBlogPosts
+      tags: [blog]
+      summary: List blog posts
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogPost"
+    post:
+      operationId: createBlogPost
+      tags: [blog]
+      summary: Create blog post (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogPostInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+
+  /blog/{id}:
+    get:
+      operationId: getBlogPost
+      tags: [blog]
+      summary: Get blog post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+    delete:
+      operationId: deleteBlogPost
+      tags: [blog]
+      summary: Delete blog post (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # STATS
+  /stats/overview:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get site-wide stats
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteStats"
+
+  # ADMIN
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /admin/dashboard:
+    get:
+      operationId: getAdminDashboard
+      tags: [admin]
+      summary: Admin dashboard stats
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminDashboard"
+
+  /admin/profiles:
+    get:
+      operationId: adminListProfiles
+      tags: [admin]
+      summary: Admin list all profiles
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: limit
+          in: query
+          schema:
+            type: ["integer", "null"]
+      responses:
+        "200":
+          description: Profiles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfilesPage"
+
+  /admin/profiles/{id}/verify:
+    patch:
+      operationId: verifyProfile
+      tags: [admin]
+      summary: Verify a profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyInput"
+      responses:
+        "200":
+          description: Verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /admin/profiles/{id}:
+    delete:
+      operationId: adminDeleteProfile
+      tags: [admin]
+      summary: Admin delete profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +775,584 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required: [message]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        fatherName:
+          type: string
+        motherName:
+          type: string
+        mobile:
+          type: string
+        whatsapp:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        isAdmin:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, email, fatherName, motherName, mobile, isAdmin, createdAt]
+
+    UserInput:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        fatherName:
+          type: string
+        motherName:
+          type: string
+        mobile:
+          type: string
+        whatsapp:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+      required: [email, password, fatherName, motherName, mobile]
+
+    LoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required: [email, password]
+
+    AdminLoginInput:
+      type: object
+      properties:
+        password:
+          type: string
+      required: [password]
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+        message:
+          type: string
+      required: [user, token, message]
+
+    Profile:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        gender:
+          type: string
+        name:
+          type: string
+        dateOfBirth:
+          type: string
+        age:
+          type: integer
+        height:
+          type: ["string", "null"]
+        education:
+          type: ["string", "null"]
+        occupation:
+          type: ["string", "null"]
+        income:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        about:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        prefAge:
+          type: ["string", "null"]
+        prefEducation:
+          type: ["string", "null"]
+        prefLocation:
+          type: ["string", "null"]
+        isPublic:
+          type: boolean
+        isVerified:
+          type: boolean
+        membershipPlan:
+          type: ["string", "null"]
+        membershipExpiresAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        parentMobile:
+          type: ["string", "null"]
+        parentWhatsapp:
+          type: ["string", "null"]
+        parentEmail:
+          type: ["string", "null"]
+      required: [id, userId, gender, name, dateOfBirth, age, isPublic, isVerified, createdAt]
+
+    ProfileInput:
+      type: object
+      properties:
+        gender:
+          type: string
+        name:
+          type: string
+        dateOfBirth:
+          type: string
+        height:
+          type: ["string", "null"]
+        education:
+          type: ["string", "null"]
+        occupation:
+          type: ["string", "null"]
+        income:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        about:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        prefAge:
+          type: ["string", "null"]
+        prefEducation:
+          type: ["string", "null"]
+        prefLocation:
+          type: ["string", "null"]
+      required: [gender, name, dateOfBirth]
+
+    ProfileUpdate:
+      type: object
+      properties:
+        height:
+          type: ["string", "null"]
+        education:
+          type: ["string", "null"]
+        occupation:
+          type: ["string", "null"]
+        income:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        about:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        prefAge:
+          type: ["string", "null"]
+        prefEducation:
+          type: ["string", "null"]
+        prefLocation:
+          type: ["string", "null"]
+
+    ProfilesPage:
+      type: object
+      properties:
+        profiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Profile"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required: [profiles, total, page, totalPages]
+
+    Interest:
+      type: object
+      properties:
+        id:
+          type: integer
+        fromProfileId:
+          type: integer
+        toProfileId:
+          type: integer
+        status:
+          type: string
+        createdAt:
+          type: string
+        fromProfile:
+          $ref: "#/components/schemas/Profile"
+        toProfile:
+          $ref: "#/components/schemas/Profile"
+      required: [id, fromProfileId, toProfileId, status, createdAt]
+
+    InterestInput:
+      type: object
+      properties:
+        toProfileId:
+          type: integer
+      required: [toProfileId]
+
+    InterestUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    MembershipPlan:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        nameHi:
+          type: string
+        price:
+          type: integer
+        durationDays:
+          type: integer
+        features:
+          type: array
+          items:
+            type: string
+        featuresHi:
+          type: array
+          items:
+            type: string
+      required: [id, name, nameHi, price, durationDays, features, featuresHi]
+
+    OrderInput:
+      type: object
+      properties:
+        planId:
+          type: string
+      required: [planId]
+
+    RazorpayOrder:
+      type: object
+      properties:
+        orderId:
+          type: string
+        amount:
+          type: integer
+        currency:
+          type: string
+        keyId:
+          type: string
+      required: [orderId, amount, currency, keyId]
+
+    PaymentVerification:
+      type: object
+      properties:
+        razorpayOrderId:
+          type: string
+        razorpayPaymentId:
+          type: string
+        razorpaySignature:
+          type: string
+        planId:
+          type: string
+      required: [razorpayOrderId, razorpayPaymentId, razorpaySignature, planId]
+
+    Business:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        whatsapp:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        planTier:
+          type: integer
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, name, category, planTier, isActive, createdAt]
+
+    BusinessInput:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        whatsapp:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        planTier:
+          type: integer
+      required: [name, category, planTier]
+
+    BusinessesPage:
+      type: object
+      properties:
+        businesses:
+          type: array
+          items:
+            $ref: "#/components/schemas/Business"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required: [businesses, total, page, totalPages]
+
+    CategoryCount:
+      type: object
+      properties:
+        category:
+          type: string
+        count:
+          type: integer
+      required: [category, count]
+
+    Advertisement:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        imageUrl:
+          type: string
+        linkUrl:
+          type: ["string", "null"]
+        placement:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, title, imageUrl, placement, isActive, createdAt]
+
+    AdvertisementInput:
+      type: object
+      properties:
+        title:
+          type: string
+        imageUrl:
+          type: string
+        linkUrl:
+          type: ["string", "null"]
+        placement:
+          type: string
+      required: [title, imageUrl, placement]
+
+    Story:
+      type: object
+      properties:
+        id:
+          type: integer
+        groomName:
+          type: string
+        brideName:
+          type: string
+        marriageYear:
+          type: integer
+        photoUrl:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        descriptionHi:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required: [id, groomName, brideName, marriageYear, createdAt]
+
+    StoryInput:
+      type: object
+      properties:
+        groomName:
+          type: string
+        brideName:
+          type: string
+        marriageYear:
+          type: integer
+        photoUrl:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        descriptionHi:
+          type: ["string", "null"]
+      required: [groomName, brideName, marriageYear]
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        titleHi:
+          type: string
+        description:
+          type: ["string", "null"]
+        descriptionHi:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        eventDate:
+          type: string
+        createdAt:
+          type: string
+      required: [id, title, titleHi, eventDate, createdAt]
+
+    EventInput:
+      type: object
+      properties:
+        title:
+          type: string
+        titleHi:
+          type: string
+        description:
+          type: ["string", "null"]
+        descriptionHi:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        eventDate:
+          type: string
+      required: [title, titleHi, eventDate]
+
+    BlogPost:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        titleHi:
+          type: string
+        category:
+          type: string
+        content:
+          type: string
+        contentHi:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required: [id, title, titleHi, category, content, contentHi, createdAt]
+
+    BlogPostInput:
+      type: object
+      properties:
+        title:
+          type: string
+        titleHi:
+          type: string
+        category:
+          type: string
+        content:
+          type: string
+        contentHi:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+      required: [title, titleHi, category, content, contentHi]
+
+    SiteStats:
+      type: object
+      properties:
+        registeredFamilies:
+          type: integer
+        profilesListed:
+          type: integer
+        successfulMatches:
+          type: integer
+        verifiedProfiles:
+          type: integer
+      required: [registeredFamilies, profilesListed, successfulMatches, verifiedProfiles]
+
+    AdminDashboard:
+      type: object
+      properties:
+        totalUsers:
+          type: integer
+        activeProfiles:
+          type: integer
+        totalRevenue:
+          type: integer
+        membershipSales:
+          type: integer
+        businessListings:
+          type: integer
+        advertisements:
+          type: integer
+        dailyVisitors:
+          type: integer
+        monthlyVisitors:
+          type: integer
+        recentProfiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Profile"
+        revenueByPlan:
+          type: array
+          items:
+            $ref: "#/components/schemas/RevenueByPlan"
+      required: [totalUsers, activeProfiles, totalRevenue, membershipSales, businessListings, advertisements, dailyVisitors, monthlyVisitors, recentProfiles, revenueByPlan]
+
+    RevenueByPlan:
+      type: object
+      properties:
+        plan:
+          type: string
+        amount:
+          type: integer
+        count:
+          type: integer
+      required: [plan, amount, count]
+
+    VerifyInput:
+      type: object
+      properties:
+        isVerified:
+          type: boolean
+      required: [isVerified]
