@@ -8,28 +8,27 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Layout } from "@/components/layout/Layout";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
+import Profiles from "@/pages/Profiles";
+import ProfileDetail from "@/pages/ProfileDetail";
+import Membership from "@/pages/Membership";
+import Business from "@/pages/Business";
+import BusinessList from "@/pages/BusinessList";
+import Stories from "@/pages/Stories";
+import Events from "@/pages/Events";
+import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
+import Contact from "@/pages/Contact";
+import Interests from "@/pages/Interests";
+import AdminLogin from "@/pages/AdminLogin";
+import AdminDashboard from "@/pages/AdminDashboard";
 
-// Setup API client auth token getter
 setAuthTokenGetter(() => localStorage.getItem('ps_token'));
 
-const queryClient = new QueryClient();
-
-// Placeholder components for pages until they are built
-const Login = () => <div className="p-8 text-center">Login Page</div>;
-const Register = () => <div className="p-8 text-center">Register Page</div>;
-const Profiles = () => <div className="p-8 text-center">Profiles Page</div>;
-const ProfileDetail = () => <div className="p-8 text-center">Profile Detail Page</div>;
-const Membership = () => <div className="p-8 text-center">Membership Page</div>;
-const Business = () => <div className="p-8 text-center">Business Page</div>;
-const BusinessList = () => <div className="p-8 text-center">Business List Page</div>;
-const Stories = () => <div className="p-8 text-center">Stories Page</div>;
-const Events = () => <div className="p-8 text-center">Events Page</div>;
-const Blog = () => <div className="p-8 text-center">Blog Page</div>;
-const BlogPost = () => <div className="p-8 text-center">Blog Post Page</div>;
-const Contact = () => <div className="p-8 text-center">Contact Page</div>;
-const Interests = () => <div className="p-8 text-center">Interests Page</div>;
-const AdminLogin = () => <div className="p-8 text-center">Admin Login Page</div>;
-const AdminDashboard = () => <div className="p-8 text-center">Admin Dashboard</div>;
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 1, staleTime: 30000 } }
+});
 
 function Router() {
   return (
