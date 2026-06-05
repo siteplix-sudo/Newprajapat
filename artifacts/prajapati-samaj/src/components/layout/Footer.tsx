@@ -13,12 +13,12 @@ export function Footer() {
           <div className="flex items-center gap-2 mb-3">
             <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style={{ background: 'linear-gradient(135deg, #7B112C, #D4AF37)' }}>ॐ</div>
             <div>
-              <p className="font-bold text-white text-sm">PrajapatiSamaj.com</p>
-              <p className="text-xs text-gray-400">प्रजापति समाज वैवाहिक एवं व्यवसायिक मंच</p>
+              <p className="font-bold text-white text-sm">PrajapatSamaj.com</p>
+              <p className="text-xs text-gray-400">प्रजापत समाज वैवाहिक एवं व्यवसायिक मंच</p>
             </div>
           </div>
           <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-            {t('A trusted matrimonial and business platform for the Prajapati community of Rajasthan.', 'राजस्थान के प्रजापति समाज के लिए एक विश्वसनीय वैवाहिक और व्यवसायिक मंच।')}
+            {t('A trusted matrimonial and business platform for the Prajapat community of Rajasthan.', 'राजस्थान के प्रजापति समाज के लिए एक विश्वसनीय वैवाहिक और व्यवसायिक मंच।')}
           </p>
           <p className="text-xs text-gray-500">एक परिवार, एक पहचान</p>
         </div>
@@ -58,7 +58,7 @@ export function Footer() {
           <h4 className="font-semibold mb-4 text-sm" style={{ color: '#D4AF37' }}>{t('Contact Us', 'संपर्क करें')}</h4>
           <ul className="space-y-3 text-sm text-gray-400">
             <li className="flex items-start gap-2"><Phone className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#D4AF37' }} /> +91 1234 567 890</li>
-            <li className="flex items-start gap-2"><Mail className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#D4AF37' }} /> support@prajapatisamaj.com</li>
+            <li className="flex items-start gap-2"><Mail className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#D4AF37' }} /> support@prajapatsamaj.com</li>
             <li className="flex items-start gap-2"><MapPin className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#D4AF37' }} /> Udaipur, Rajasthan, India</li>
           </ul>
           <div className="flex items-center gap-3 mt-4">
@@ -80,7 +80,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-gray-800 py-4 text-center text-xs text-gray-500">
-        <p>© {new Date().getFullYear()} PrajapatiSamaj.com | {t('All rights reserved.', 'सर्वाधिकार सुरक्षित।')} | Udaipur, Rajasthan</p>
+        <p>© {new Date().getFullYear()} PrajapatSamaj.com | {t('All rights reserved.', 'सर्वाधिकार सुरक्षित।')} | Udaipur, Rajasthan</p>
       </div>
     </footer>
   );

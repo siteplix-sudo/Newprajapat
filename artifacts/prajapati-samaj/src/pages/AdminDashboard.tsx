@@ -65,7 +65,7 @@ export default function AdminDashboard() {
       <div className="py-4 px-6 text-white flex items-center justify-between shadow" style={{ backgroundColor: MAROON }}>
         <div>
           <h1 className="text-xl font-bold">Admin Dashboard</h1>
-          <p className="text-xs opacity-70">PrajapatiSamaj.com — Control Panel</p>
+          <p className="text-xs opacity-70">PrajapatSamaj.com — Control Panel</p>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-sm opacity-80">{user.email}</span>

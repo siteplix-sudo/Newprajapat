@@ -34,7 +34,7 @@ export default function Business() {
         <div className="container mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold font-serif mb-1">{t('Business Directory', 'व्यवसाय निर्देशिका')}</h1>
-            <p className="text-sm opacity-80">{t('Find trusted Prajapati community businesses', 'विश्वसनीय प्रजापति समाज व्यवसाय खोजें')}</p>
+            <p className="text-sm opacity-80">{t('Find trusted Prajapat community businesses', 'विश्वसनीय प्रजापति समाज व्यवसाय खोजें')}</p>
           </div>
           <Link href="/business/list">
             <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition-opacity" style={{ backgroundColor: GOLD, color: '#1a0a0e' }}>

@@ -9,12 +9,12 @@ const router = Router();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "admin123";
 
 function hashPassword(password: string): string {
-  return crypto.createHash("sha256").update(password + (process.env.SESSION_SECRET ?? "prajapati-secret")).digest("hex");
+  return crypto.createHash("sha256").update(password + (process.env.SESSION_SECRET ?? "prajapat-secret")).digest("hex");
 }
 
 function makeToken(userId: number): string {
   const payload = Buffer.from(JSON.stringify({ userId, iat: Date.now() })).toString("base64");
-  const sig = crypto.createHmac("sha256", process.env.SESSION_SECRET ?? "prajapati-secret").update(payload).digest("hex");
+  const sig = crypto.createHmac("sha256", process.env.SESSION_SECRET ?? "prajapat-secret").update(payload).digest("hex");
   return `${payload}.${sig}`;
 }
 
@@ -35,7 +35,7 @@ router.post("/login", async (req, res) => {
 
   if (!adminUser) {
     [adminUser] = await db.insert(usersTable).values({
-      email: "admin@prajapatisamaj.com",
+      email: "admin@prajapatsamaj.com",
       passwordHash: hashPassword(ADMIN_PASSWORD),
       fatherName: "Admin",
       motherName: "Admin",

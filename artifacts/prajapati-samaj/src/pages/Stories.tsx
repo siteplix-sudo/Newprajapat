@@ -21,7 +21,7 @@ export default function Stories() {
       <div className="py-10 px-4 text-white text-center" style={{ background: `linear-gradient(135deg, ${MAROON}, #a01535)` }}>
         <Heart className="w-8 h-8 mx-auto mb-3" style={{ color: GOLD }} />
         <h1 className="text-3xl md:text-4xl font-bold font-serif mb-2">{t('Success Stories', 'सफलता की कहानियाँ')}</h1>
-        <p className="text-sm opacity-80 max-w-xl mx-auto">{t('Real couples who found their perfect match through PrajapatiSamaj.com', 'वे जोड़े जिन्होंने PrajapatiSamaj.com के माध्यम से अपना आदर्श जीवनसाथी पाया')}</p>
+        <p className="text-sm opacity-80 max-w-xl mx-auto">{t('Real couples who found their perfect match through PrajapatSamaj.com', 'वे जोड़े जिन्होंने PrajapatSamaj.com के माध्यम से अपना आदर्श जीवनसाथी पाया')}</p>
       </div>
 
       <div className="container mx-auto px-4 py-10 max-w-6xl">
@@ -66,7 +66,7 @@ export default function Stories() {
         {/* CTA */}
         <div className="mt-12 text-center rounded-2xl p-8 text-white" style={{ background: `linear-gradient(135deg, ${MAROON}, #3d0917)` }}>
           <h2 className="text-2xl font-bold font-serif mb-3">{t('Your Story Could Be Next!', 'अगली कहानी आपकी हो सकती है!')}</h2>
-          <p className="text-sm opacity-80 mb-5">{t('Join thousands of Prajapati families who found their perfect match here.', 'हजारों प्रजापति परिवारों में शामिल हों जिन्होंने यहाँ अपना आदर्श जीवनसाथी पाया।')}</p>
+          <p className="text-sm opacity-80 mb-5">{t('Join thousands of Prajapat families who found their perfect match here.', 'हजारों प्रजापति परिवारों में शामिल हों जिन्होंने यहाँ अपना आदर्श जीवनसाथी पाया।')}</p>
           <a href="/register">
             <button className="px-8 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition-opacity" style={{ backgroundColor: GOLD, color: '#1a0a0e' }}>
               {t('Create Your Profile Now', 'अभी प्रोफ़ाइल बनाएं')}

@@ -23,6 +23,7 @@ import Contact from "@/pages/Contact";
 import Interests from "@/pages/Interests";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
+import Dashboard from "@/pages/Dashboard";
 
 setAuthTokenGetter(() => localStorage.getItem('ps_token'));
 
@@ -48,7 +49,8 @@ function Router() {
         <Route path="/blog/:id" component={BlogPost} />
         <Route path="/contact" component={Contact} />
         <Route path="/interests" component={Interests} />
-        <Route path="/admin-secret-prajapati" component={AdminLogin} />
+        <Route path="/dashboard" component={Dashboard} />
+        <Route path="/admin-secret-prajapat" component={AdminLogin} />
         <Route path="/admin" component={AdminDashboard} />
         <Route component={NotFound} />
       </Switch>

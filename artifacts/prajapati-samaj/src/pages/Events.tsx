@@ -25,7 +25,7 @@ export default function Events() {
       <div className="py-10 px-4 text-white text-center" style={{ background: `linear-gradient(135deg, ${MAROON}, #a01535)` }}>
         <Calendar className="w-8 h-8 mx-auto mb-3" style={{ color: GOLD }} />
         <h1 className="text-3xl md:text-4xl font-bold font-serif mb-2">{t('Upcoming Events', 'आगामी कार्यक्रम')}</h1>
-        <p className="text-sm opacity-80">{t('Community events for the Prajapati Samaj', 'प्रजापति समाज के लिए सामुदायिक कार्यक्रम')}</p>
+        <p className="text-sm opacity-80">{t('Community events for the Prajapat Samaj', 'प्रजापति समाज के लिए सामुदायिक कार्यक्रम')}</p>
       </div>
 
       <div className="container mx-auto px-4 py-10 max-w-4xl">

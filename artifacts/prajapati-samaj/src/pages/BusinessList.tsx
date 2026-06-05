@@ -65,7 +65,7 @@ export default function BusinessList() {
           <h1 className="text-2xl md:text-3xl font-bold font-serif flex items-center gap-2">
             <Building2 className="w-7 h-7" style={{ color: GOLD }} /> {t('List Your Business', 'अपना व्यवसाय सूचीबद्ध करें')}
           </h1>
-          <p className="text-sm opacity-80 mt-1">{t('Reach thousands of Prajapati families across Rajasthan', 'राजस्थान भर के हजारों प्रजापति परिवारों तक पहुँचें')}</p>
+          <p className="text-sm opacity-80 mt-1">{t('Reach thousands of Prajapat families across Rajasthan', 'राजस्थान भर के हजारों प्रजापति परिवारों तक पहुँचें')}</p>
         </div>
       </div>
 
@@ -96,7 +96,7 @@ export default function BusinessList() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="text-sm font-medium text-gray-700 mb-1 block">{t('Business Name *', 'व्यवसाय का नाम *')}</label>
-                <Input {...register('name')} placeholder={t('e.g. Prajapati Constructions', 'जैसे: प्रजापति कंस्ट्रक्शन')} />
+                <Input {...register('name')} placeholder={t('e.g. Prajapat Constructions', 'जैसे: प्रजापति कंस्ट्रक्शन')} />
                 {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
               </div>
               <div>

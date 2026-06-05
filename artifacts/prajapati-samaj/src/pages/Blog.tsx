@@ -21,7 +21,7 @@ export default function Blog() {
       <div className="py-10 px-4 text-white text-center" style={{ background: `linear-gradient(135deg, ${MAROON}, #a01535)` }}>
         <BookOpen className="w-8 h-8 mx-auto mb-3" style={{ color: GOLD }} />
         <h1 className="text-3xl md:text-4xl font-bold font-serif mb-2">{t('Community Blog', 'सामुदायिक ब्लॉग')}</h1>
-        <p className="text-sm opacity-80">{t('News, stories and announcements from the Prajapati community', 'प्रजापति समाज की खबरें, कहानियाँ और घोषणाएँ')}</p>
+        <p className="text-sm opacity-80">{t('News, stories and announcements from the Prajapat community', 'प्रजापति समाज की खबरें, कहानियाँ और घोषणाएँ')}</p>
       </div>
 
       <div className="container mx-auto px-4 py-8 max-w-5xl">

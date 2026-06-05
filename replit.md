@@ -1,6 +1,6 @@
-# PrajapatiSamaj.com
+# PrajapatSamaj.com
 
-Bilingual (Hindi/English) matrimonial and business directory platform for the Prajapati community of Rajasthan, India.
+Bilingual (Hindi/English) matrimonial and business directory platform for the Prajapat community of Rajasthan, India.
 
 ## Run & Operate
 
@@ -36,7 +36,7 @@ Bilingual (Hindi/English) matrimonial and business directory platform for the Pr
 
 - Bilingual state managed via `LanguageContext` (stored in localStorage as `ps_lang`) — no external translation API
 - Auth uses HMAC-signed token stored in localStorage (`ps_token`) — simple stateless auth
-- Admin panel at `/admin-secret-prajapati` — hidden from navigation
+- Admin panel at `/admin-secret-prajapat` — hidden from navigation
 - Razorpay integration: real order creation when keys are set, simulated otherwise
 - Profile goes public only after successful membership payment
 
@@ -44,7 +44,7 @@ Bilingual (Hindi/English) matrimonial and business directory platform for the Pr
 
 - **Matrimonial profiles** — register as bride/groom, browse and filter, send/accept interests
 - **Membership plans** — Basic ₹999, Premium ₹1,999, Elite ₹4,999 (Razorpay)
-- **Business directory** — list and browse Prajapati community businesses by category
+- **Business directory** — list and browse Prajapat community businesses by category
 - **Success stories, Events, Blog** — community content sections
 - **Admin panel** — manage profiles, content, ads; view revenue charts
 
@@ -57,7 +57,7 @@ Bilingual (Hindi/English) matrimonial and business directory platform for the Pr
 ## Gotchas
 
 - Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET env vars to enable real payments
-- Admin login at `/admin-secret-prajapati` with password from ADMIN_PASSWORD env (default: admin123)
+- Admin login at `/admin-secret-prajapat` with password from ADMIN_PASSWORD env (default: admin123)
 - Run `pnpm --filter @workspace/db run push` after any schema changes
 
 ## Pointers

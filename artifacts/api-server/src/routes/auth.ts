@@ -6,19 +6,19 @@ import crypto from "crypto";
 const router = Router();
 
 function hashPassword(password: string): string {
-  return crypto.createHash("sha256").update(password + process.env.SESSION_SECRET ?? "prajapati-secret").digest("hex");
+  return crypto.createHash("sha256").update(password + process.env.SESSION_SECRET ?? "prajapat-secret").digest("hex");
 }
 
 function makeToken(userId: number): string {
   const payload = Buffer.from(JSON.stringify({ userId, iat: Date.now() })).toString("base64");
-  const sig = crypto.createHmac("sha256", process.env.SESSION_SECRET ?? "prajapati-secret").update(payload).digest("hex");
+  const sig = crypto.createHmac("sha256", process.env.SESSION_SECRET ?? "prajapat-secret").update(payload).digest("hex");
   return `${payload}.${sig}`;
 }
 
 export function verifyToken(token: string): number | null {
   try {
     const [payload, sig] = token.split(".");
-    const expectedSig = crypto.createHmac("sha256", process.env.SESSION_SECRET ?? "prajapati-secret").update(payload).digest("hex");
+    const expectedSig = crypto.createHmac("sha256", process.env.SESSION_SECRET ?? "prajapat-secret").update(payload).digest("hex");
     if (sig !== expectedSig) return null;
     const { userId } = JSON.parse(Buffer.from(payload, "base64").toString());
     return userId;

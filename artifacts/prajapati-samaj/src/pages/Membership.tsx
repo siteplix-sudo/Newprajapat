@@ -57,7 +57,7 @@ export default function Membership() {
           key: order.keyId,
           amount: order.amount,
           currency: order.currency,
-          name: 'PrajapatiSamaj.com',
+          name: 'PrajapatSamaj.com',
           description: `${planName} Membership`,
           order_id: order.orderId,
           handler: async (response: any) => {
@@ -102,7 +102,7 @@ export default function Membership() {
             {t('Choose Your Membership Plan', 'अपनी सदस्यता योजना चुनें')}
           </h1>
           <p className="text-gray-600 max-w-xl mx-auto">
-            {t('Unlock your profile visibility and connect with compatible matches in the Prajapati community.', 'अपनी प्रोफ़ाइल दृश्यता अनलॉक करें और प्रजापति समाज में संगत रिश्तों से जुड़ें।')}
+            {t('Unlock your profile visibility and connect with compatible matches in the Prajapat community.', 'अपनी प्रोफ़ाइल दृश्यता अनलॉक करें और प्रजापति समाज में संगत रिश्तों से जुड़ें।')}
           </p>
         </div>
 

@@ -27,7 +27,7 @@ export default function Contact() {
 
   const contactItems = [
     { icon: Phone, label: t('Helpline', 'हेल्पलाइन'), value: '+91 1234 567 890', href: 'tel:+911234567890' },
-    { icon: Mail, label: t('Email', 'ईमेल'), value: 'support@prajapatisamaj.com', href: 'mailto:support@prajapatisamaj.com' },
+    { icon: Mail, label: t('Email', 'ईमेल'), value: 'support@prajapatsamaj.com', href: 'mailto:support@prajapatsamaj.com' },
     { icon: MessageCircle, label: 'WhatsApp', value: '+91 9876 543 210', href: 'https://wa.me/919876543210' },
     { icon: MapPin, label: t('Address', 'पता'), value: 'Udaipur, Rajasthan, India', href: '#' },
   ];

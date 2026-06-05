@@ -1,0 +1,642 @@
+PRAJAPATISAMAJ.COM – FINAL LAUNCH READINESS UPDATE
+
+IMPORTANT:
+
+Do NOT redesign the website.
+
+Keep the current design, colors, pages, branding and structure.
+
+Only improve and complete the existing project.
+
+Goal:
+
+Build a launch-ready matrimonial and business platform for Prajapati Samaj that generates revenue from day one.
+
+====================================================
+PHASE 1 PRIORITY
+================
+
+Focus on:
+
+1. Payment Enforcement
+2. User Dashboard
+3. Admin Dashboard
+4. Business Directory
+5. Advertisement Management
+6. Search Improvements
+7. Email Notifications
+8. Profile Quality
+9. Security
+10. Launch Readiness
+
+Do NOT build AI features.
+
+Do NOT build WhatsApp API.
+
+Do NOT build unnecessary complexity.
+
+====================================================
+CRITICAL PAYMENT BUG FIX
+========================
+
+Current Issue:
+
+Profiles become publicly visible without payment.
+
+This must never happen.
+
+Create profile statuses:
+
+* Draft
+* Pending Payment
+* Active
+* Expired
+* Deleted
+
+Workflow:
+
+Create Account
+→ Draft
+
+Complete Profile
+→ Pending Payment
+
+Choose Membership Plan
+→ Razorpay Payment
+
+Successful Payment
+→ Active
+
+Only Active profiles should appear publicly.
+
+Draft and Pending Payment profiles must never appear in search results.
+
+Expired memberships should automatically hide profiles.
+
+Deleted profiles should never appear publicly.
+
+====================================================
+RAZORPAY INTEGRATION
+====================
+
+Integrate Razorpay correctly.
+
+Plans:
+
+Basic Plan
+₹999/year
+
+Premium Plan
+₹1999/year
+
+Elite Plan
+₹4999/year
+
+After successful payment:
+
+* Activate profile
+* Generate invoice
+* Save payment record
+* Show success page
+* Send confirmation email
+
+Store:
+
+* Payment ID
+* Amount
+* Plan
+* Payment Date
+* Expiry Date
+* Membership Status
+
+====================================================
+PROFILE QUALITY CONTROL
+=======================
+
+Prevent fake data.
+
+Validation Rules:
+
+Candidate Name:
+Only valid names allowed.
+
+Age:
+Calculated from DOB.
+
+City:
+Dropdown.
+
+State:
+Dropdown.
+
+Education:
+Dropdown.
+
+Occupation:
+Dropdown.
+
+Mandatory Fields:
+
+Name
+
+Gender
+
+DOB
+
+Education
+
+Occupation
+
+City
+
+State
+
+Profile Photo
+
+====================================================
+PROFILE PHOTO RULES
+===================
+
+Profile photo mandatory.
+
+At least one photo required.
+
+If no photo:
+
+Show bride/groom placeholder avatar.
+
+Replace all foreign stock profile images with Indian-style matrimonial placeholders.
+
+====================================================
+ADDITIONAL MATRIMONIAL FIELDS
+=============================
+
+Add:
+
+Gotra
+
+Manglik Status
+
+Family Type
+
+Native Village
+
+Current City
+
+Father Occupation
+
+Mother Occupation
+
+Brothers
+
+Sisters
+
+Family Income
+
+Property Details (Optional)
+
+====================================================
+USER DASHBOARD
+==============
+
+After login users should see:
+
+Welcome Message
+
+Membership Status
+
+Membership Expiry Date
+
+Profile Completion %
+
+Profile Status
+
+Dashboard Cards:
+
+My Profile
+
+Edit Profile
+
+Upload Photos
+
+Membership Plan
+
+Renew Membership
+
+Payment History
+
+Saved Profiles
+
+Interests Sent
+
+Interests Received
+
+Notifications
+
+Account Settings
+
+Delete Profile
+
+Logout
+
+====================================================
+SELF PROFILE MANAGEMENT
+=======================
+
+User can:
+
+Edit Profile
+
+Change Password
+
+Upload Photos
+
+Hide Profile
+
+Renew Membership
+
+Delete Profile
+
+Before deletion:
+
+Show confirmation popup.
+
+After deletion:
+
+Status = Deleted
+
+Remove from search results.
+
+Keep logs for admin.
+
+====================================================
+EMAIL NOTIFICATIONS
+===================
+
+Send emails for:
+
+Registration Successful
+
+Profile Activated
+
+Payment Successful
+
+Interest Received
+
+Interest Accepted
+
+Membership Expiry Reminder
+
+Admin Approval
+
+New Match Suggestion
+
+Use professional email templates.
+
+====================================================
+WHATSAPP SYSTEM (NO API)
+========================
+
+DO NOT USE WHATSAPP API.
+
+Instead:
+
+Store WhatsApp number.
+
+Create click-to-chat WhatsApp buttons.
+
+After interest acceptance:
+
+Show:
+
+Phone Number
+
+WhatsApp Button
+
+Email
+
+Generate pre-filled WhatsApp messages.
+
+Design database so WhatsApp API can be added later.
+
+====================================================
+INTEREST SYSTEM
+===============
+
+Users can:
+
+Send Interest
+
+Accept Interest
+
+Reject Interest
+
+Withdraw Interest
+
+Save Profile
+
+Block Profile
+
+After acceptance:
+
+Reveal contact details.
+
+====================================================
+SEARCH IMPROVEMENTS
+===================
+
+Filters:
+
+Bride
+
+Groom
+
+Age
+
+Height
+
+Education
+
+Occupation
+
+Income
+
+City
+
+State
+
+Gotra
+
+Manglik
+
+Membership Type
+
+Premium Profiles
+
+Verified Profiles
+
+Newest Profiles
+
+Recently Active
+
+Search must only show Active profiles.
+
+====================================================
+MATCH SUGGESTION SYSTEM
+=======================
+
+Create simple compatibility system.
+
+No AI.
+
+Match based on:
+
+Age
+
+Education
+
+Location
+
+Preferences
+
+Display percentage compatibility.
+
+====================================================
+BUSINESS DIRECTORY
+==================
+
+Create complete paid business directory.
+
+Plans:
+
+Basic ₹1999
+
+Premium ₹4999
+
+Featured ₹9999
+
+Fields:
+
+Business Name
+
+Owner Name
+
+Category
+
+Phone
+
+WhatsApp
+
+Website
+
+Address
+
+Logo
+
+Photos
+
+Description
+
+Categories:
+
+Construction
+
+Interior Design
+
+Marble
+
+Hotels
+
+Restaurants
+
+Healthcare
+
+Education
+
+Real Estate
+
+Manufacturing
+
+Services
+
+====================================================
+ADVERTISEMENT SYSTEM
+====================
+
+Create revenue-focused ad management.
+
+Admin can create:
+
+Homepage Banner Ads
+
+Sidebar Ads
+
+Footer Ads
+
+Featured Business Ads
+
+Track:
+
+Views
+
+Clicks
+
+Active Campaigns
+
+Expiry Dates
+
+====================================================
+ADMIN PANEL
+===========
+
+Create secure hidden admin panel.
+
+URL:
+
+/admin-secret-prajapati
+
+Admin authentication required.
+
+====================================================
+ADMIN DASHBOARD
+===============
+
+Show:
+
+Total Users
+
+Total Profiles
+
+Active Profiles
+
+Pending Profiles
+
+Deleted Profiles
+
+Revenue
+
+Membership Sales
+
+Business Listings
+
+Advertisements
+
+Visitors
+
+Monthly Visitors
+
+Recent Registrations
+
+Recent Payments
+
+====================================================
+ADMIN CONTROLS
+==============
+
+Manage:
+
+Users
+
+Profiles
+
+Payments
+
+Membership Plans
+
+Businesses
+
+Advertisements
+
+Blogs
+
+Events
+
+Homepage Content
+
+Notifications
+
+Success Stories
+
+SEO Settings
+
+Languages
+
+====================================================
+HOMEPAGE IMPROVEMENTS
+=====================
+
+Add:
+
+Launch Offer Banner
+
+Membership Pricing Cards
+
+Business Listing Pricing Cards
+
+Search Bar Below Hero Section
+
+Trust Section
+
+Verification Section
+
+Business Promotion Section
+
+Replace fake statistics with real database counts.
+
+Add Mewar/Udaipur branding:
+
+City Palace
+
+Fateh Sagar
+
+Traditional Rajasthan elements
+
+====================================================
+SEO
+===
+
+Generate:
+
+Meta Titles
+
+Meta Descriptions
+
+Open Graph
+
+Robots.txt
+
+Sitemap
+
+SEO Friendly URLs
+
+====================================================
+SECURITY
+========
+
+Password Hashing
+
+Session Authentication
+
+Secure Razorpay Verification
+
+Role Based Access
+
+Admin Protection
+
+Privacy Controls
+
+====================================================
+FINAL REQUIREMENT
+=================
+
+Every button must work.
+
+Every form must save data.
+
+Every dashboard must show real database information.
+
+Only paid profiles should become visible.
+
+Only active memberships should appear publicly.
+
+The project should be fully deployable and launch-ready for PrajapatiSamaj.com.

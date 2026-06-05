@@ -41,7 +41,7 @@ export default function AdminLogin() {
         <div className="p-6 text-white text-center" style={{ backgroundColor: MAROON }}>
           <Shield className="w-10 h-10 mx-auto mb-2" style={{ color: GOLD }} />
           <h1 className="text-xl font-bold">Admin Panel</h1>
-          <p className="text-xs opacity-70 mt-1">PrajapatiSamaj.com — Authorized Access Only</p>
+          <p className="text-xs opacity-70 mt-1">PrajapatSamaj.com — Authorized Access Only</p>
         </div>
         <div className="p-6">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

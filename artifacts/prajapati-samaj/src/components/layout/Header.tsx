@@ -3,7 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Phone, Mail, Facebook, Instagram, MessageCircle, ChevronDown } from 'lucide-react';
+import { Menu, X, Phone, Mail, Facebook, Instagram, MessageCircle, ChevronDown, LayoutDashboard } from 'lucide-react';
 import { useLogout } from '@workspace/api-client-react';
 
 export function Header() {
@@ -35,12 +35,12 @@ export function Header() {
       {/* Top announcement bar */}
       <div className="w-full text-xs text-white py-1.5 px-4 flex items-center justify-between" style={{ backgroundColor: '#5a0c20' }}>
         <div className="flex items-center gap-2">
-          <span className="font-medium">{t('Prajapati Samaj – Ek Parivar, Ek Pahchan', 'प्रजापति समाज – एक परिवार, एक पहचान')}</span>
+          <span className="font-medium">{t('Prajapat Samaj – Ek Parivar, Ek Pahchan', 'प्रजापति समाज – एक परिवार, एक पहचान')}</span>
           <span style={{ color: '#D4AF37' }}>→</span>
         </div>
         <div className="hidden md:flex items-center gap-4">
           <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> +91 1234 567 890</span>
-          <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> support@prajapatisamaj.com</span>
+          <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> support@prajapatsamaj.com</span>
           <div className="flex items-center gap-2 ml-2">
             <a href="#" className="hover:opacity-80"><Facebook className="w-3.5 h-3.5" /></a>
             <a href="#" className="hover:opacity-80"><Instagram className="w-3.5 h-3.5" /></a>
@@ -58,8 +58,8 @@ export function Header() {
               ॐ
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-bold leading-tight" style={{ color: '#7B112C' }}>PrajapatiSamaj.com</span>
-              <span className="text-[10px] text-gray-500 leading-tight hidden sm:block">प्रजापति समाज वैवाहिक एवं व्यवसायिक मंच</span>
+              <span className="text-lg font-bold leading-tight" style={{ color: '#7B112C' }}>PrajapatSamaj.com</span>
+              <span className="text-[10px] text-gray-500 leading-tight hidden sm:block">प्रजापत समाज वैवाहिक एवं व्यवसायिक मंच</span>
             </div>
           </Link>
 
@@ -87,9 +87,17 @@ export function Header() {
               <ChevronDown className="w-3 h-3" />
             </button>
             {user ? (
-              <Button variant="outline" size="sm" onClick={handleLogout} style={{ borderColor: '#7B112C', color: '#7B112C' }}>
-                {t('Logout', 'लॉग आउट')}
-              </Button>
+              <div className="flex items-center gap-2">
+                <Link href="/dashboard">
+                  <Button variant="outline" size="sm" className="flex items-center gap-1.5" style={{ borderColor: '#7B112C', color: '#7B112C' }}>
+                    <LayoutDashboard className="w-3.5 h-3.5" />
+                    {t('My Dashboard', 'मेरा डैशबोर्ड')}
+                  </Button>
+                </Link>
+                <Button variant="outline" size="sm" onClick={handleLogout} style={{ borderColor: '#7B112C', color: '#7B112C' }}>
+                  {t('Logout', 'लॉग आउट')}
+                </Button>
+              </div>
             ) : (
               <>
                 <Link href="/login">
@@ -131,9 +139,16 @@ export function Header() {
                 {lang === 'en' ? '🇮🇳 हिन्दी में बदलें' : '🇬🇧 Switch to English'}
               </button>
               {user ? (
-                <Button variant="destructive" onClick={() => { handleLogout(); setIsOpen(false); }} className="w-full">
-                  {t('Logout', 'लॉग आउट')}
-                </Button>
+                <div className="space-y-2">
+                  <Link href="/dashboard" onClick={() => setIsOpen(false)}>
+                    <Button className="w-full flex items-center gap-2" style={{ backgroundColor: '#7B112C' }}>
+                      <LayoutDashboard className="w-4 h-4" />{t('My Dashboard', 'मेरा डैशबोर्ड')}
+                    </Button>
+                  </Link>
+                  <Button variant="destructive" onClick={() => { handleLogout(); setIsOpen(false); }} className="w-full">
+                    {t('Logout', 'लॉग आउट')}
+                  </Button>
+                </div>
               ) : (
                 <>
                   <Link href="/login" onClick={() => setIsOpen(false)}>

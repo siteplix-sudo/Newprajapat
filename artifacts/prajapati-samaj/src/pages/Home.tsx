@@ -9,12 +9,12 @@ const MAROON = '#7B112C';
 const GOLD = '#D4AF37';
 
 const DUMMY_PROFILES = [
-  { id: 1, name: 'Rahul Prajapati', age: 29, education: 'B.Tech', city: 'Udaipur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/32.jpg' },
-  { id: 2, name: 'Neha Prajapati', age: 26, education: 'M.Com', city: 'Udaipur', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/44.jpg' },
-  { id: 3, name: 'Vikram Prajapati', age: 31, education: 'MBA', city: 'Jaipur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/55.jpg' },
-  { id: 4, name: 'Pooja Prajapati', age: 25, education: 'B.Sc', city: 'Kota', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/68.jpg' },
-  { id: 5, name: 'Saurabh Prajapati', age: 28, education: 'B.E', city: 'Jodhpur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/78.jpg' },
-  { id: 6, name: 'Anjali Prajapati', age: 27, education: 'M.A', city: 'Udaipur', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/90.jpg' },
+  { id: 1, name: 'Rahul Prajapat', age: 29, education: 'B.Tech', city: 'Udaipur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/32.jpg' },
+  { id: 2, name: 'Neha Prajapat', age: 26, education: 'M.Com', city: 'Udaipur', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/44.jpg' },
+  { id: 3, name: 'Vikram Prajapat', age: 31, education: 'MBA', city: 'Jaipur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/55.jpg' },
+  { id: 4, name: 'Pooja Prajapat', age: 25, education: 'B.Sc', city: 'Kota', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/68.jpg' },
+  { id: 5, name: 'Saurabh Prajapat', age: 28, education: 'B.E', city: 'Jodhpur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/78.jpg' },
+  { id: 6, name: 'Anjali Prajapat', age: 27, education: 'M.A', city: 'Udaipur', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/90.jpg' },
 ];
 
 const PARTNERS = ['Shree Cement', 'JK Lakshmi', 'NITCO', 'Paragon', 'Somany', 'RR Label', 'Orient Bell', 'L&T Construction'];
@@ -71,9 +71,9 @@ export default function Home() {
   ];
 
   const upcomingEvents = events?.slice(0, 3) ?? [
-    { id: 1, eventDate: '2026-06-15', title: 'Prajapati Parichay Sammelan', titleHi: 'प्रजापति परिचय सम्मेलन', location: 'Udaipur, Rajasthan' },
+    { id: 1, eventDate: '2026-06-15', title: 'Prajapat Parichay Sammelan', titleHi: 'प्रजापत परिचय सम्मेलन', location: 'Udaipur, Rajasthan' },
     { id: 2, eventDate: '2026-06-22', title: 'Samuhik Vivah Mahotsav', titleHi: 'सामूहिक विवाह महोत्सव', location: 'Mewar, Rajasthan' },
-    { id: 3, eventDate: '2026-07-05', title: 'Yuva Prajapati Meet', titleHi: 'युवा प्रजापति मिलन समारोह', location: 'Jaipur, Rajasthan' },
+    { id: 3, eventDate: '2026-07-05', title: 'Yuva Prajapat Meet', titleHi: 'युवा प्रजापत मिलन समारोह', location: 'Jaipur, Rajasthan' },
   ];
 
   const profiles = (recentProfiles && recentProfiles.length > 0 ? recentProfiles.map((p, i) => ({
@@ -101,20 +101,20 @@ export default function Home() {
           {/* Left content */}
           <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} className="flex-1 text-white">
             <h1 className="text-4xl md:text-6xl font-bold mb-3 leading-tight font-serif">
-              {t('Prajapati Samaj\nMatrimonial Platform', 'प्रजापति समाज\nवैवाहिक मंच')}
+              {t('Prajapat Samaj\nMatrimonial Platform', 'प्रजापति समाज\nवैवाहिक मंच')}
             </h1>
             <p className="text-xl md:text-2xl mb-2 font-medium" style={{ color: GOLD }}>
-              {t('प्रजापति समाज वैवाहिक मंच', 'Prajapati Samaj Matrimonial Platform')}
+              {t('प्रजापति समाज वैवाहिक मंच', 'Prajapat Samaj Matrimonial Platform')}
             </p>
             <p className="text-base md:text-lg mb-2 text-gray-200 leading-relaxed">
               {t(
-                'Find the perfect life partner within Prajapati Samaj.',
+                'Find the perfect life partner within Prajapat Samaj.',
                 'अपने पुत्र या पुत्री के लिए योग्य जीवनसाथी खोजें'
               )}
             </p>
             <p className="text-sm text-gray-300 mb-6">
               {t(
-                'Trusted matrimonial platform for Prajapati families from Udaipur, Mewar and Rajasthan.',
+                'Trusted matrimonial platform for Prajapat families from Udaipur, Mewar and Rajasthan.',
                 'उदयपुर, मेवाड़ एवं राजस्थान के प्रजापति समाज के परिवारों के लिए विश्वसनीय वैवाहिक मंच।'
               )}
             </p>
@@ -193,7 +193,7 @@ export default function Home() {
       <section className="py-12 bg-white">
         <div className="container mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 font-serif" style={{ color: MAROON }}>
-            {t('Why Choose PrajapatiSamaj.com?', 'हमारी विशेषताएँ')}
+            {t('Why Choose PrajapatSamaj.com?', 'हमारी विशेषताएँ')}
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {features.map(({ icon: Icon, en, hi }, i) => (
@@ -247,7 +247,7 @@ export default function Home() {
               <span className="text-sm font-bold" style={{ color: MAROON }}>{t('Promote Your Business', 'अपने व्यवसाय का प्रचार करें')}</span>
             </div>
             <h3 className="text-base font-bold text-gray-800 mb-2">{t('Join Our Business Directory', 'व्यवसाय निर्देशिका में शामिल हों')}</h3>
-            <p className="text-xs text-gray-600 mb-4">{t('Connect with thousands of Prajapati families & grow your business.', 'हजारों प्रजापति परिवारों तक पहुँचें और अपना व्यवसाय बढ़ाएं।')}</p>
+            <p className="text-xs text-gray-600 mb-4">{t('Connect with thousands of Prajapat families & grow your business.', 'हजारों प्रजापति परिवारों तक पहुँचें और अपना व्यवसाय बढ़ाएं।')}</p>
             <Link href="/business/list">
               <button className="w-full py-2.5 rounded font-semibold text-white text-sm hover:opacity-90 transition-opacity" style={{ backgroundColor: MAROON }}>
                 {t('List Your Business', 'अपना व्यवसाय सूचीबद्ध करें')}

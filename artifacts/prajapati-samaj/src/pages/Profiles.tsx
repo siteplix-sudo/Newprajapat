@@ -48,7 +48,7 @@ export default function Profiles() {
       <div className="py-6 px-4 text-white" style={{ backgroundColor: MAROON }}>
         <div className="container mx-auto">
           <h1 className="text-2xl md:text-3xl font-bold font-serif mb-1">{t('Search Profiles', 'प्रोफ़ाइल खोजें')}</h1>
-          <p className="text-sm opacity-80">{t('Find your perfect life partner from the Prajapati community', 'प्रजापति समाज में अपना आदर्श जीवनसाथी खोजें')}</p>
+          <p className="text-sm opacity-80">{t('Find your perfect life partner from the Prajapat community', 'प्रजापति समाज में अपना आदर्श जीवनसाथी खोजें')}</p>
         </div>
       </div>
 
