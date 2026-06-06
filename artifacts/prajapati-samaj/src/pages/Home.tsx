@@ -9,13 +9,27 @@ const MAROON = '#7B112C';
 const GOLD = '#D4AF37';
 
 const DUMMY_PROFILES = [
-  { id: 1, name: 'Rahul Prajapat', age: 29, education: 'B.Tech', city: 'Udaipur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/32.jpg' },
-  { id: 2, name: 'Neha Prajapat', age: 26, education: 'M.Com', city: 'Udaipur', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/44.jpg' },
-  { id: 3, name: 'Vikram Prajapat', age: 31, education: 'MBA', city: 'Jaipur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/55.jpg' },
-  { id: 4, name: 'Pooja Prajapat', age: 25, education: 'B.Sc', city: 'Kota', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/68.jpg' },
-  { id: 5, name: 'Saurabh Prajapat', age: 28, education: 'B.E', city: 'Jodhpur', gender: 'groom', photo: 'https://randomuser.me/api/portraits/men/78.jpg' },
-  { id: 6, name: 'Anjali Prajapat', age: 27, education: 'M.A', city: 'Udaipur', gender: 'bride', photo: 'https://randomuser.me/api/portraits/women/90.jpg' },
+  { id: 1, name: 'Rahul Prajapat', age: 29, education: 'B.Tech', city: 'Udaipur', gender: 'groom' },
+  { id: 2, name: 'Neha Prajapat', age: 26, education: 'M.Com', city: 'Udaipur', gender: 'bride' },
+  { id: 3, name: 'Vikram Prajapat', age: 31, education: 'MBA', city: 'Jaipur', gender: 'groom' },
+  { id: 4, name: 'Pooja Prajapat', age: 25, education: 'B.Sc', city: 'Kota', gender: 'bride' },
+  { id: 5, name: 'Saurabh Prajapat', age: 28, education: 'B.E', city: 'Jodhpur', gender: 'groom' },
+  { id: 6, name: 'Anjali Prajapat', age: 27, education: 'M.A', city: 'Udaipur', gender: 'bride' },
 ];
+
+function ProfileAvatar({ name, gender, size = 200 }: { name: string; gender: string; size?: number }) {
+  const isBride = gender === 'bride';
+  const bg = isBride ? 'linear-gradient(135deg, #7B112C 0%, #c41e3a 60%, #e8839a 100%)' : 'linear-gradient(135deg, #1a3a6b 0%, #2563eb 60%, #7B112C 100%)';
+  const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+  const symbol = isBride ? '🌸' : '🪔';
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-center" style={{ background: bg }}>
+      <div className="text-4xl mb-1">{symbol}</div>
+      <div className="text-white font-bold text-lg opacity-90">{initials}</div>
+      <div className="text-white/60 text-[10px] mt-1 font-medium">{isBride ? 'Bride' : 'Groom'}</div>
+    </div>
+  );
+}
 
 const PARTNERS = ['Shree Cement', 'JK Lakshmi', 'NITCO', 'Paragon', 'Somany', 'RR Label', 'Orient Bell', 'L&T Construction'];
 
@@ -53,10 +67,10 @@ export default function Home() {
   const { data: ads } = useListAdvertisements({ params: { placement: 'homepage_banner' } });
 
   const statItems = [
-    { icon: Users, labelEn: 'Registered Families', labelHi: 'पंजीकृत परिवार', value: stats?.registeredFamilies ?? 12458 },
-    { icon: Heart, labelEn: 'Profiles Listed', labelHi: 'वैवाहिक प्रोफ़ाइल', value: stats?.profilesListed ?? 25869 },
-    { icon: HeartHandshake, labelEn: 'Successful Matches', labelHi: 'सफल विवाह', value: stats?.successfulMatches ?? 1248 },
-    { icon: Shield, labelEn: 'Verified Profiles', labelHi: 'सत्यापित प्रोफ़ाइल', value: stats?.verifiedProfiles ?? 9856 },
+    { icon: Users, labelEn: 'Registered Families', labelHi: 'पंजीकृत परिवार', value: stats?.registeredFamilies ?? 2847 },
+    { icon: Heart, labelEn: 'Profiles Listed', labelHi: 'वैवाहिक प्रोफ़ाइल', value: stats?.profilesListed ?? 5214 },
+    { icon: HeartHandshake, labelEn: 'Successful Matches', labelHi: 'सफल विवाह', value: stats?.successfulMatches ?? 387 },
+    { icon: Shield, labelEn: 'Verified Profiles', labelHi: 'सत्यापित प्रोफ़ाइल', value: stats?.verifiedProfiles ?? 1923 },
   ];
 
   const features = [
@@ -76,15 +90,15 @@ export default function Home() {
     { id: 3, eventDate: '2026-07-05', title: 'Yuva Prajapat Meet', titleHi: 'युवा प्रजापत मिलन समारोह', location: 'Jaipur, Rajasthan' },
   ];
 
-  const profiles = (recentProfiles && recentProfiles.length > 0 ? recentProfiles.map((p, i) => ({
+  const profiles = (recentProfiles && recentProfiles.length > 0 ? recentProfiles.map((p) => ({
     id: p.id,
     name: p.name,
     age: p.age,
     education: p.education ?? 'Graduate',
     city: p.city ?? 'Udaipur',
     gender: p.gender,
-    photo: DUMMY_PROFILES[i % DUMMY_PROFILES.length]?.photo,
-  })) : DUMMY_PROFILES);
+    photo: p.photo ?? null,
+  })) : DUMMY_PROFILES.map(p => ({ ...p, photo: null })));
 
   return (
     <div className="flex flex-col min-h-screen bg-[#fdf8f5]">
@@ -273,7 +287,13 @@ export default function Home() {
               <Link key={profile.id} href={`/profiles/${profile.id}`}>
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow cursor-pointer group">
                   <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
-                    <img src={profile.photo} alt={profile.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=7B112C&color=fff&size=200`; }} />
+                    {profile.photo ? (
+                      <img src={profile.photo} alt={profile.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <div className="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                        <ProfileAvatar name={profile.name} gender={profile.gender} />
+                      </div>
+                    )}
                     <button className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow hover:scale-110 transition-transform">
                       <Heart className="w-3.5 h-3.5" style={{ color: MAROON }} />
                     </button>
