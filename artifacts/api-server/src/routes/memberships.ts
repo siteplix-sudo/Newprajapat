@@ -3,6 +3,7 @@ import { db, membershipOrdersTable, profilesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { requireAuth } from "../middlewares/auth";
 import crypto from "crypto";
+import { sendPaymentSuccessWhatsApp, sendProfileLiveWhatsApp } from "../lib/whatsapp";
 
 const router = Router();
 
@@ -118,6 +119,22 @@ router.post("/verify-payment", requireAuth, async (req, res) => {
     razorpayPaymentId,
     status: "paid",
   });
+
+  const mobile = user.whatsapp ?? user.mobile;
+  if (mobile) {
+    const displayName = user.fatherName ?? user.email;
+    sendPaymentSuccessWhatsApp({
+      to: mobile,
+      name: displayName,
+      planName: plan.name,
+      planPrice: plan.price,
+      paymentId: razorpayPaymentId,
+    }).catch(() => {});
+
+    if (profile) {
+      sendProfileLiveWhatsApp({ to: mobile, name: displayName }).catch(() => {});
+    }
+  }
 
   return res.json({ message: "Payment verified and membership activated!" });
 });
