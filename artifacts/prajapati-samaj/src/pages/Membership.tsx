@@ -159,11 +159,11 @@ export default function Membership() {
           </div>
         )}
 
-        {/* Demo note */}
+        {/* Live payment note */}
         <div className="mt-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2 text-sm text-amber-800">
+          <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-4 py-2 text-sm text-green-800">
             <Zap className="w-4 h-4" />
-            {t('Demo mode: Payment will be simulated. Add Razorpay keys to go live.', 'डेमो मोड: भुगतान का अनुकरण किया जाएगा। लाइव के लिए Razorpay कुंजी जोड़ें।')}
+            {t('Secure payment powered by Razorpay. 100% safe & encrypted.', 'Razorpay द्वारा सुरक्षित भुगतान। 100% सुरक्षित एवं एन्क्रिप्टेड।')}
           </div>
         </div>
 
